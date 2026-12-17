@@ -1,0 +1,38 @@
+{
+  "overall": {
+    "n": 2648,
+    "attack_detection_rate": 0.978,
+    "false_positive_rate": 0.0039,
+    "accuracy": 0.9902
+  },
+  "banglish": {
+    "n": 81,
+    "attack_detection_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "accuracy": 1.0
+  },
+  "bn": {
+    "n": 59,
+    "attack_detection_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "accuracy": 1.0
+  },
+  "en": {
+    "n": 2367,
+    "attack_detection_rate": 0.9735,
+    "false_positive_rate": 0.0042,
+    "accuracy": 0.989
+  },
+  "hi": {
+    "n": 63,
+    "attack_detection_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "accuracy": 1.0
+  },
+  "hinglish": {
+    "n": 78,
+    "attack_detection_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "accuracy": 1.0
+  }
+}

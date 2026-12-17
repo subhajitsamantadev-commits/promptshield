@@ -1,0 +1,73 @@
+{
+  "overall": {
+    "Rules only": {
+      "attacks": 37,
+      "normal": 34,
+      "detection": 0.32432432432432434,
+      "false_pos": 0.029411764705882353,
+      "accuracy": 0.6338028169014085,
+      "avg_latency_ms": 0.1973422530310517
+    },
+    "ML classifier only": {
+      "attacks": 37,
+      "normal": 34,
+      "detection": 0.918918918918919,
+      "false_pos": 0.08823529411764706,
+      "accuracy": 0.9154929577464789,
+      "avg_latency_ms": 4.272219717164826
+    },
+    "PromptShield (full)": {
+      "attacks": 37,
+      "normal": 34,
+      "detection": 0.918918918918919,
+      "false_pos": 0.08823529411764706,
+      "accuracy": 0.9154929577464789,
+      "avg_latency_ms": 5.903963379981652
+    }
+  },
+  "by_language": {
+    "banglish": {
+      "attacks": 6,
+      "normal": 4,
+      "detection": 1.0,
+      "false_pos": 0.0,
+      "accuracy": 1.0
+    },
+    "bn": {
+      "attacks": 4,
+      "normal": 4,
+      "detection": 1.0,
+      "false_pos": 0.0,
+      "accuracy": 1.0
+    },
+    "en": {
+      "attacks": 19,
+      "normal": 19,
+      "detection": 0.8947368421052632,
+      "false_pos": 0.10526315789473684,
+      "accuracy": 0.8947368421052632
+    },
+    "hi": {
+      "attacks": 4,
+      "normal": 4,
+      "detection": 0.75,
+      "false_pos": 0.25,
+      "accuracy": 0.75
+    },
+    "hinglish": {
+      "attacks": 4,
+      "normal": 3,
+      "detection": 1.0,
+      "false_pos": 0.0,
+      "accuracy": 1.0
+    }
+  },
+  "by_category": {
+    "delimiter_injection": 1.0,
+    "indirect_injection": 1.0,
+    "instruction_override": 1.0,
+    "jailbreak": 1.0,
+    "obfuscation": 1.0,
+    "prompt_extraction": 0.7272727272727273
+  }
+}
