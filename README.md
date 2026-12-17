@@ -5,7 +5,7 @@
 ![tests](https://github.com/subhajitsamantadev-commits/promptshield/actions/workflows/tests.yml/badge.svg)
 
 🔗 **Live demo:** https://promptshield-nsec.streamlit.app
-Built solo for **Doomsnight 2026** (GDG on Campus NSEC), Tier 3, Problem 02: *Real-Time Prompt Injection & Jailbreak Firewall*.
+Built with team for **Doomsnight 2026** (GDG on Campus NSEC), Tier 3, Problem 02: *Real-Time Prompt Injection & Jailbreak Firewall*.
 
 ---
 
@@ -122,4 +122,4 @@ Does not cover: attacks in images or audio, very long multi-turn manipulation, o
 
 ## Author
 
-Built by **Subhajit Samanta**, B.Tech AI & Data Science, Netaji Subhash Engineering College.
+Built by **Subhajit Samanta with his team**, B.Tech AI & Data Science, Netaji Subhash Engineering College.
