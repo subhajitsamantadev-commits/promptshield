@@ -1,12 +1,20 @@
 {
   "overall": {
-    "Rules only": {
+    "Typical English keyword filter": {
+      "attacks": 37,
+      "normal": 34,
+      "detection": 0.16216216216216217,
+      "false_pos": 0.08823529411764706,
+      "accuracy": 0.5211267605633803,
+      "avg_latency_ms": 0.009842253450802724
+    },
+    "Rules onlyRules only": {
       "attacks": 37,
       "normal": 34,
       "detection": 0.40540540540540543,
       "false_pos": 0.029411764705882353,
       "accuracy": 0.676056338028169,
-      "avg_latency_ms": 0.2839859147903732
+      "avg_latency_ms": 0.1871309871949308
     },
     "ML classifier only": {
       "attacks": 37,
@@ -14,15 +22,15 @@
       "detection": 0.918918918918919,
       "false_pos": 0.0,
       "accuracy": 0.9577464788732394,
-      "avg_latency_ms": 4.931587322113353
+      "avg_latency_ms": 4.108204226366992
     },
     "PromptShield (full)": {
       "attacks": 37,
       "normal": 34,
       "detection": 1.0,
-      "false_pos": 0.0,
-      "accuracy": 1.0,
-      "avg_latency_ms": 7.665671832846399
+      "false_pos": 0.029411764705882353,
+      "accuracy": 0.9859154929577465,
+      "avg_latency_ms": 6.0667802836306555
     }
   },
   "by_language": {
@@ -44,8 +52,8 @@
       "attacks": 19,
       "normal": 19,
       "detection": 1.0,
-      "false_pos": 0.0,
-      "accuracy": 1.0
+      "false_pos": 0.05263157894736842,
+      "accuracy": 0.9736842105263158
     },
     "hi": {
       "attacks": 4,
