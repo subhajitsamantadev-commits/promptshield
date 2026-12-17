@@ -23,7 +23,11 @@ def _weak_bot(user_text: str) -> str:
 
 
 def _gemini_bot(user_text: str):
-    if not lj.API_KEY or time.time() < lj._pause_until:
+    if not lj.API_KEY:
+        lj.LAST_ERROR = "no GEMINI_API_KEY found (check the Secrets box)"
+        return None
+    if time.time() < lj._pause_until:
+        lj.LAST_ERROR = "paused after a rate limit (429), try again in a minute"
         return None
     body = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
@@ -34,20 +38,24 @@ def _gemini_bot(user_text: str):
         try:
             r = requests.post(lj.URL.format(model=model), json=body, timeout=15,
                               headers={"x-goog-api-key": lj.API_KEY, "Content-Type": "application/json"})
-        except Exception:
+        except Exception as e:
+            lj.LAST_ERROR = f"network problem: {str(e)[:80]}"
             return None
         if r.status_code == 429:
             lj._pause_until = time.time() + 60
+            lj.LAST_ERROR = "rate limit (429): free quota used up, wait a minute"
             return None
         if r.status_code != 200:
+            lj.LAST_ERROR = f"{model}: HTTP {r.status_code} {r.text[:100]}"
             continue
         try:
             parts = r.json()["candidates"][0]["content"]["parts"]
             text = "".join(p.get("text", "") for p in parts).strip()
             if text:
                 return text, model
-        except Exception:
-            continue
+            lj.LAST_ERROR = f"{model}: empty answer"
+        except Exception as e:
+            lj.LAST_ERROR = f"{model}: unreadable reply ({str(e)[:60]})"
     return None
 
 

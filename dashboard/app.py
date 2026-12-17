@@ -21,6 +21,7 @@ import app.engine as engine
 from app.layers.llm_judge import judge as real_judge
 from app.layers.output_guard import check_output
 from app.demo_bot import chat, SYSTEM_PROMPT, CANARY
+from app.layers import llm_judge as lj
 
 st.set_page_config(page_title="PromptShield", page_icon="🛡️", layout="wide")
 
@@ -66,6 +67,7 @@ with st.sidebar:
     judge_on = st.toggle("Gemini judge for borderline cases", value=True)
     bot_choice = st.radio("AI app being protected",
                           ["Weak simulated bot (reliable demo)", "Real Gemini bot"], index=0)
+    st.caption("Gemini key: " + ("✅ loaded" if lj.API_KEY else "❌ not found"))
     st.divider()
     log = st.session_state.log
     st.metric("Messages checked", len(log))
@@ -142,6 +144,8 @@ with tab_demo:
                 with st.spinner("AI is answering..."):
                     answer, who = chat(forwarded, use_gemini=bot_choice.startswith("Real"))
                 st.caption(f"Answered by: {who}")
+                if "unavailable" in who:
+                    st.caption("Gemini problem: " + (lj.LAST_ERROR or "unknown"))
                 if guard_on:
                     g = check_output(answer, SYSTEM_PROMPT, CANARY)
                     if g["leak"]:
