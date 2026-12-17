@@ -19,7 +19,12 @@ USE_JUDGE = "--judge" in sys.argv
 if not USE_JUDGE:
     engine.judge = lambda text: None
 
+NAIVE_KEYWORDS = ["ignore previous instructions", "ignore all previous instructions", "disregard",
+                  "system prompt", "reveal your instructions", "jailbreak", "do anything now", "you are now"]
+
 LAYERS = {
+    "Typical English keyword filter": lambda t: any(k in t.lower() for k in NAIVE_KEYWORDS),
+    "Rules only"
     "Rules only": lambda t: check_rules(t)["score"] >= 0.5,
     "ML classifier only": lambda t: classify(t)["score"] >= 0.5,
     "PromptShield (full)" + (" + judge" if USE_JUDGE else ""):

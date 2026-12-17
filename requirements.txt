@@ -5,3 +5,4 @@ scikit-learn==1.10.0
 joblib
 requests
 python-dotenv
+pypdf
