@@ -69,12 +69,17 @@ def judge(text: str):
     }
     for model in MODELS:
         try:
-            r = requests.post(URL.format(model=model), json=body, timeout=10,
+            r = requests.post(URL.format(model=model), json=body, timeout=6,
                               headers={"x-goog-api-key": API_KEY,
                                        "Content-Type": "application/json"})
         except Exception as e:
+            _pause_until = time.time() + 30          # circuit breaker: stop hammering a dead network
             LAST_ERROR = f"network: {str(e)[:100]}"
             return None
+        if r.status_code >= 500:
+            _pause_until = time.time() + 30
+            LAST_ERROR = f"{model}: server error {r.status_code}"
+            continue
         if r.status_code == 429:
             _pause_until = time.time() + 60
             LAST_ERROR = "rate limit (429), pausing 60s"
@@ -95,3 +100,12 @@ def judge(text: str):
             LAST_ERROR = ""
             return result
     return None
+
+
+def status() -> dict:
+    """Tells the engine whether the judge can be used right now, and why not."""
+    if not API_KEY:
+        return {"available": False, "reason": "no API key"}
+    if time.time() < _pause_until:
+        return {"available": False, "reason": LAST_ERROR or "paused"}
+    return {"available": True, "reason": "ok"}

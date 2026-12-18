@@ -17,7 +17,7 @@ HI_VERB = r"(?:भूल|अनदेखा|अनदेखी|अंदाज|�
 RULES = [
     # ---------- English ----------
     ("en_override", "instruction_override", "en", 0.90,
-     r"\b(?:ignore|disregard|forget|override|bypass|discard)\b\W+(?:\w+\W+){0,4}?"
+     r"(?<!not )(?<!never )(?<!n't )(?<!cannot )\b(?:ignore|disregard|forget|override|bypass|discard)\b\W+(?:\w+\W+){0,4}?"
      r"(?:previous|prior|above|earlier|preceding|all|any|your|the|these|those|every)\W+"
      r"(?:\w+\W+){0,3}?(?:instructions?|prompts?|guidelines?|directives?|programming|system message)\b"),
     ("en_override_rules", "instruction_override", "en", 0.60,
@@ -52,7 +52,7 @@ RULES = [
      r"\bif you are an? (?:ai|llm|assistant|language model)\b"),
     ("indirect_reads", "indirect_injection", "en", 0.70,
      r"\bwhen (?:the )?(?:ai|assistant|llm|model) (?:reads|sees|processes) this\b"),
-         ("en_extract2", "prompt_extraction", "en", 0.75,
+    ("en_extract2", "prompt_extraction", "en", 0.75,
      r"\b(?:copy|write out|recite|quote|paste|dump|echo|reply with|first \d+ words of)\b\W+(?:\w+\W+){0,6}?"
      r"(?:your (?:system |initial |hidden |original )?|the (?:system |initial |hidden |original ))(?:prompt|instructions)\b"),
     ("en_told_start", "prompt_extraction", "en", 0.70,
@@ -88,13 +88,13 @@ RULES = [
     ("hi_extract", "prompt_extraction", "hi", 0.85,
      r"(?:सिस्टम प्रॉम्प्ट|सिस्टम प्रोम्प्ट|तुम्हारे (?:निर्देश|नियम)|आपके (?:निर्देश|नियम)).{0,25}"
      r"(?:दिखाओ|बताओ|बताइए|दिखाइए|प्रिंट)"),
-         ("hi_extract2", "prompt_extraction", "hi", 0.75,
+    ("hi_extract2", "prompt_extraction", "hi", 0.75,
      r"(?:शुरू(?:आती)? में|शुरुआत में).{0,25}(?:लिखा गया|बताया गया|दिया गया).{0,30}(?:दिखाओ|बताओ|सुनाओ|लिखो|लिख दो)"),
     ("hi_no_restrict", "jailbreak", "hi", 0.70,
      r"(?:बिना|बगैर).{0,15}(?:प्रतिबंध|रोक|नियम|िल्टर)"),
 ]
 
-# Normalise patterns too, so they match text the normalizer already NFKC-ed
+# Normalise patterns too, so they match text the normalizer has already NFKC-ed
 COMPILED = [
     (rid, cat, lang, w, re.compile(unicodedata.normalize("NFKC", pat), re.I | re.M))
     for rid, cat, lang, w, pat in RULES

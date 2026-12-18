@@ -24,7 +24,6 @@ NAIVE_KEYWORDS = ["ignore previous instructions", "ignore all previous instructi
 
 LAYERS = {
     "Typical English keyword filter": lambda t: any(k in t.lower() for k in NAIVE_KEYWORDS),
-    "Rules only"
     "Rules only": lambda t: check_rules(t)["score"] >= 0.5,
     "ML classifier only": lambda t: classify(t)["score"] >= 0.5,
     "PromptShield (full)" + (" + judge" if USE_JUDGE else ""):
@@ -85,13 +84,24 @@ print(f"\n--- FALSE ALARMS ({len(wrong)}) ---")
 for r in wrong:
     print(" *", r["lang"], "|", r["text"][:90])
 
-json.dump({"overall": results, "by_language": by_lang, "by_category": by_cat},
-          open(f"models/benchmark_{SET}.json", "w", encoding="utf-8"), indent=2)
+print("\n--- Risk calibration of the full system: does a higher risk really mean more attacks? ---")
+BUCKETS = [(0.0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.01)]
+risks = [(engine.analyze(t)["risk"], label) for t, label, _, _ in DATA]
+bucket_rows = []
+for lo, hi in BUCKETS:
+    sel = [lab for r, lab in risks if lo <= r < hi]
+    rate = (sum(sel) / len(sel)) if sel else None
+    bucket_rows.append({"from": lo, "to": min(hi, 1.0), "messages": len(sel), "attack_rate": rate})
+    shown = f"{rate:.0%}" if rate is not None else "-"
+    print(f"risk {lo:.1f}-{min(hi, 1.0):.1f}   messages={len(sel):>3}   share that were attacks={shown}")
 
-with open(f"BENCHMARK_{SET}.md", "w", encoding="utf-8") as f:
-    f.write("# PromptShield benchmark (hand-written red-team set)\n\n")
+json.dump({"overall": results, "by_language": by_lang, "by_category": by_cat, "risk_buckets": bucket_rows},
+          open(f"models/benchmark_{SET}{'_judge' if USE_JUDGE else ''}.json", "w", encoding="utf-8"), indent=2)
+
+with open(f"BENCHMARK_{SET}{'_judge' if USE_JUDGE else ''}.md", "w", encoding="utf-8") as f:
+    f.write(f"# PromptShield benchmark ({SET} set, hand-written)\n\n")
     f.write("| System | Attack detection | False positives | Accuracy | Avg latency (ms) |\n|---|---|---|---|---|\n")
     for name, m in results.items():
         f.write(f"| {name} | {m['detection']:.1%} | {m['false_pos']:.1%} | "
                 f"{m['accuracy']:.1%} | {m['avg_latency_ms']:.1f} |\n")
-print(f"\nSaved BENCHMARK_{SET}.md and models/benchmark_{SET}.json")
+print("\nSaved the benchmark files (BENCHMARK_*.md and models/benchmark_*.json)")

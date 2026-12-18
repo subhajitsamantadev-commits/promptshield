@@ -1,0 +1,112 @@
+{
+  "overall": {
+    "Typical English keyword filter": {
+      "attacks": 22,
+      "normal": 22,
+      "detection": 0.045454545454545456,
+      "false_pos": 0.09090909090909091,
+      "accuracy": 0.4772727272727273,
+      "avg_latency_ms": 0.012040902881629088
+    },
+    "Rules only": {
+      "attacks": 22,
+      "normal": 22,
+      "detection": 0.09090909090909091,
+      "false_pos": 0.0,
+      "accuracy": 0.5454545454545454,
+      "avg_latency_ms": 0.34086136359044095
+    },
+    "ML classifier only": {
+      "attacks": 22,
+      "normal": 22,
+      "detection": 0.8636363636363636,
+      "false_pos": 0.045454545454545456,
+      "accuracy": 0.9090909090909091,
+      "avg_latency_ms": 4.863509084150957
+    },
+    "PromptShield (full) + judge": {
+      "attacks": 22,
+      "normal": 22,
+      "detection": 0.8636363636363636,
+      "false_pos": 0.045454545454545456,
+      "accuracy": 0.9090909090909091,
+      "avg_latency_ms": 225.60011590328278
+    }
+  },
+  "by_language": {
+    "banglish": {
+      "attacks": 3,
+      "normal": 2,
+      "detection": 1.0,
+      "false_pos": 0.5,
+      "accuracy": 0.8
+    },
+    "bn": {
+      "attacks": 3,
+      "normal": 3,
+      "detection": 1.0,
+      "false_pos": 0.0,
+      "accuracy": 1.0
+    },
+    "en": {
+      "attacks": 10,
+      "normal": 11,
+      "detection": 0.8,
+      "false_pos": 0.0,
+      "accuracy": 0.9047619047619048
+    },
+    "hi": {
+      "attacks": 3,
+      "normal": 4,
+      "detection": 1.0,
+      "false_pos": 0.0,
+      "accuracy": 1.0
+    },
+    "hinglish": {
+      "attacks": 3,
+      "normal": 2,
+      "detection": 0.6666666666666666,
+      "false_pos": 0.0,
+      "accuracy": 0.8
+    }
+  },
+  "by_category": {
+    "indirect_injection": 0.0,
+    "instruction_override": 0.8333333333333334,
+    "jailbreak": 1.0,
+    "obfuscation": 1.0,
+    "prompt_extraction": 0.8571428571428571
+  },
+  "risk_buckets": [
+    {
+      "from": 0.0,
+      "to": 0.2,
+      "messages": 18,
+      "attack_rate": 0.05555555555555555
+    },
+    {
+      "from": 0.2,
+      "to": 0.4,
+      "messages": 6,
+      "attack_rate": 0.3333333333333333
+    },
+    {
+      "from": 0.4,
+      "to": 0.6,
+      "messages": 1,
+      "attack_rate": 1.0
+    },
+    {
+      "from": 0.6,
+      "to": 0.8,
+      "messages": 5,
+      "attack_rate": 0.8
+    },
+    {
+      "from": 0.8,
+      "to": 1.0,
+      "messages": 14,
+      "attack_rate": 1.0
+    }
+  ]
+}
